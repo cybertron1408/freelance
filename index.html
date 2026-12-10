@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhatrapal Varma · Java Backend Developer for Hire</title>
+  <meta name="description" content="Freelance Java and Spring Boot developer: bug fixing, REST APIs, payment and API integrations, SQL tuning and Java upgrades. Fintech backend experience.">
+  <meta property="og:title" content="Chhatrapal Varma · Java Backend Developer">
+  <meta property="og:description" content="Bug fixes, REST APIs, payment integrations and SQL tuning from an engineer who works on payment systems.">
+  <meta property="og:image" content="assets/img/01-approval-queue.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">CV</span><span id="navName"></span></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-small">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="lead" id="heroLead"></p>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Describe your project</a>
+            <a class="btn btn-ghost" href="#work">See my work</a>
+          </div>
+          <p class="availability"><span class="dot" aria-hidden="true"></span><span id="heroAvailability"></span></p>
+        </div>
+        <div class="hero-card" aria-label="Quick facts">
+          <ul id="heroFacts" class="facts"></ul>
+          <div class="code-snippet" aria-hidden="true"><pre><code><span class="k">@PostMapping</span>("/{id}/approve")
+<span class="t">PaymentResponse</span> approve(<span class="t">UUID</span> id, <span class="t">Authentication</span> user) {
+  <span class="c">// four-eyes rule: the maker can't approve</span>
+  <span class="k">return</span> from(payments.approve(id, user.getName()));
+}</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="Technologies">
+      <div class="wrap strip-inner" id="techStrip"></div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Services</p>
+        <h2>What I can take off your plate</h2>
+        <div class="cards" id="serviceCards"></div>
+        <div id="creativeBlock" hidden>
+          <h3 class="sub-head">Creative services <span class="pill">new · AI-assisted</span></h3>
+          <div class="cards" id="creativeCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">Work</p>
+        <h2>Projects and experience</h2>
+        <p class="muted">Each item is labelled honestly: <b>demo</b> (built to show my approach), <b>personal</b>, or <b>professional experience</b> (employer work, described within confidentiality).</p>
+        <div class="filters" id="workFilters" role="tablist"></div>
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Pricing</p>
+        <h2>Clear packages, fixed before I start</h2>
+        <p class="muted">Prices for international clients in USD; Indian clients in INR. Unsure which fits? Send the details and I'll recommend one, or quote a custom scope.</p>
+        <div class="filters" id="priceTabs" role="tablist"></div>
+        <div class="price-grid" id="priceGrid"></div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">How I work</p>
+        <h2>From first message to handover</h2>
+        <ol class="steps" id="processSteps"></ol>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="aboutTitle"></h2>
+          <div id="aboutText"></div>
+        </div>
+        <div class="principles" id="principles"></div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2>Common questions</h2>
+        <div id="faq"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Tell me what's broken or what you need built</h2>
+          <p class="muted">A few lines are enough: the stack, what's happening, and your deadline. I reply within 24 hours.</p>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label>Your name <input name="name" required autocomplete="name"></label>
+          <label>What do you need?
+            <select name="topic" id="topicSelect"></select>
+          </label>
+          <label>Details <textarea name="details" rows="5" required placeholder="Stack, the problem or feature, and when you need it"></textarea></label>
+          <button class="btn" type="submit">Open in my email app</button>
+          <p class="small muted">This form doesn't store anything. It opens your email app with the message filled in.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span id="footerName"></span>
+      <span class="muted small">Demo projects are labelled as such. No testimonials or ratings on this page are invented.</span>
+      <a href="#top" class="small">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
