@@ -84,6 +84,12 @@ window.SITE = {
       text: "JUnit/Mockito tests for code that has none, Dockerfiles, and GitHub Actions pipelines that build and test every push.",
       tags: ["JUnit 5", "Mockito", "Docker", "GitHub Actions"],
     },
+    {
+      id: "react",
+      title: "React front ends",
+      text: "Admin panels, dashboards and forms in React + TypeScript on top of your API: role-based screens, the API's validation errors shown next to the right field, and tests in Vitest and Playwright.",
+      tags: ["React", "TypeScript", "TanStack Query", "Playwright"],
+    },
   ],
 
   creativeServices: [
@@ -105,7 +111,7 @@ window.SITE = {
     { id: "java", label: "Java development" },
     { id: "api", label: "API integration" },
     { id: "sql", label: "SQL & databases" },
-    { id: "web", label: "Website development" },
+    { id: "web", label: "React & web development" },
     { id: "video", label: "YouTube video editing", creative: true },
     { id: "shorts", label: "Shorts & Reels", creative: true },
     { id: "podcast", label: "Podcast clipping", creative: true },
@@ -114,18 +120,18 @@ window.SITE = {
 
   portfolio: [
     {
-      title: "Payment Workflow API",
+      title: "Payment Workflow (Spring Boot + React)",
       kind: "Demo project",
-      categories: ["java", "api"],
-      image: "assets/img/01-approval-queue.png",
-      summary: "Spring Boot 4 service that validates payment instructions (IBAN mod-97, BIC, ISO 4217, ISO 3166) and runs them through maker-checker approval with idempotent, retry-safe creation.",
+      categories: ["java", "api", "web"],
+      image: "assets/img/08-react-approval-queue.png",
+      summary: "Full-stack demo: a Spring Boot 4 API that validates payment instructions (IBAN mod-97, BIC, ISO 4217, ISO 3166) and runs them through maker-checker approval, with a React + TypeScript front end.",
       points: [
         "Four-eyes rule enforced per payment, even for users holding both roles",
         "Idempotency-Key handling: retries return the original payment, never a duplicate",
-        "RFC 9457 problem+json errors listing every invalid field at once",
-        "Flyway migrations that run unchanged on PostgreSQL and H2; 51 automated tests, passing on both",
+        "RFC 9457 problem+json errors listing every invalid field at once, shown next to each field in the form",
+        "51 API tests (passing on H2 and PostgreSQL), 41 front-end tests and 7 Playwright end-to-end tests, all in CI",
       ],
-      tech: ["Java 21", "Spring Boot 4.2", "Spring Security", "JPA", "Flyway", "PostgreSQL", "Docker", "GitHub Actions"],
+      tech: ["Java 21", "Spring Boot 4.2", "Spring Security", "Flyway", "PostgreSQL", "React 19", "TypeScript", "Playwright"],
       codeUrl: "https://github.com/cybertron1408/payment-workflow-api",
     },
     {
@@ -162,7 +168,7 @@ window.SITE = {
       title: "Bulk payment-file pre-check",
       kind: "Demo project",
       categories: ["java", "api"],
-      image: "assets/img/02-bulk-csv-check.png",
+      image: "assets/img/10-react-bulk-check.png",
       summary: "Upload a CSV of payments and get a row-by-row report before anything is created: checksum typos, wrong currency precision, non-ISO BIC countries, duplicate references.",
       points: [
         "Streams the file, so memory depends on the report, not the upload size",
@@ -172,14 +178,19 @@ window.SITE = {
       codeUrl: "https://github.com/cybertron1408/payment-workflow-api",
     },
     {
-      title: "Payment operations console",
+      title: "React payment console",
       kind: "Demo project",
       categories: ["web"],
-      image: "assets/img/03-new-payment.png",
-      summary: "A dependency-free web console for the API: role-aware tabs, live IBAN checks, an approval queue, a reject dialog and a summary report. Served by the Spring Boot app itself.",
-      points: ["Plain HTML, CSS and JavaScript, with no build step", "All output escaped to prevent injection"],
-      tech: ["JavaScript", "HTML", "CSS", "REST"],
-      codeUrl: "https://github.com/cybertron1408/payment-workflow-api",
+      image: "assets/img/09-react-validation.png",
+      summary: "The React + TypeScript front end of the payment workflow demo: separate screens for makers and checkers, a create form that shows the API's validation errors next to each field, a bulk CSV check and a summary report.",
+      points: [
+        "Amounts kept as exact decimal text from the JSON to the screen, never as floats",
+        "Retry-safe create: one Idempotency-Key per request, and a button that shows no duplicate is made",
+        "TanStack Query keeps lists fresh after every approve or reject, including a 409 when another checker was first",
+        "Vitest and Testing Library component tests, plus Playwright against the real API in CI",
+      ],
+      tech: ["React 19", "TypeScript", "Vite", "TanStack Query", "React Router", "Vitest", "Playwright"],
+      codeUrl: "https://github.com/cybertron1408/payment-workflow-api/tree/main/frontend",
     },
     {
       title: "CSV Validator for bulk payment files",
