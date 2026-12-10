@@ -90,6 +90,12 @@ window.SITE = {
       text: "Admin panels, dashboards and forms in React + TypeScript on top of your API: role-based screens, the API's validation errors shown next to the right field, and tests in Vitest and Playwright.",
       tags: ["React", "TypeScript", "TanStack Query", "Playwright"],
     },
+    {
+      id: "python",
+      title: "Python automation scripts",
+      text: "Scripts that take a repetitive Excel or CSV job off your hands, such as bank reconciliation, report building or moving data between systems. They run on a schedule and list anything that needs a person, with the reason.",
+      tags: ["Python", "Excel / openpyxl", "CSV", "Scheduled runs"],
+    },
   ],
 
   creativeServices: [
@@ -112,6 +118,7 @@ window.SITE = {
     { id: "api", label: "API integration" },
     { id: "sql", label: "SQL & databases" },
     { id: "web", label: "React & web development" },
+    { id: "python", label: "Python automation" },
     { id: "video", label: "YouTube video editing", creative: true },
     { id: "shorts", label: "Shorts & Reels", creative: true },
     { id: "podcast", label: "Podcast clipping", creative: true },
@@ -163,6 +170,21 @@ window.SITE = {
       ],
       tech: ["PostgreSQL 17", "EXPLAIN ANALYZE", "Indexing", "Flyway", "Java 21", "JDBC"],
       codeUrl: "https://github.com/cybertron1408/sql-tuning-case-study",
+    },
+    {
+      title: "Bank reconciliation script (Python)",
+      kind: "Demo project",
+      categories: ["python"],
+      image: "assets/img/11-python-reconciliation.png",
+      summary: "Command-line tool that matches bank statement receipts to open invoices and writes an Excel report. Whatever it can't match with confidence goes on a review sheet with the reason and the likely invoices.",
+      points: [
+        "Matches by invoice number, by amount plus customer name (even cut short or misspelt), or by one payment covering several invoices",
+        "Bank charges, part payments, overpayments, double payments and overlapping statement exports are each recognised and flagged",
+        "Excel Summary built from live formulas, aging of unpaid invoices, and a list of every bad input line with its line number",
+        "New bank formats are added in a config file; 157 tests, strict type checks, CI on Linux and Windows",
+      ],
+      tech: ["Python 3.13", "openpyxl", "rich", "pytest", "mypy", "GitHub Actions"],
+      codeUrl: "https://github.com/cybertron1408/bank-reconciliation-python",
     },
     {
       title: "Bulk payment-file pre-check",

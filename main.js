@@ -16,7 +16,7 @@
   $("#heroAvailability").textContent = S.hero.availability;
   $("#heroFacts").innerHTML = S.hero.facts.map((f) => `<li><b>${esc(f.value)}</b><span>${esc(f.label)}</span></li>`).join("");
 
-  const tech = ["Java 8–21", "Spring Boot", "Java EE / EJB", "JAX-RS", "Hibernate / JPA", "Oracle PL/SQL", "PostgreSQL", "MySQL", "Kafka", "Redis", "React", "TypeScript", "Docker", "GitHub Actions", "AWS"];
+  const tech = ["Java 8–21", "Spring Boot", "Java EE / EJB", "JAX-RS", "Hibernate / JPA", "Oracle PL/SQL", "PostgreSQL", "MySQL", "Kafka", "Redis", "React", "TypeScript", "Python", "Docker", "GitHub Actions", "AWS"];
   $("#techStrip").innerHTML = tech.map((t) => `<span>${esc(t)}</span>`).join("");
 
   // services
